@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게코 번식 가이드</title>
+<meta name="claude:search" content="펫테일게코, 레오파드게코, 크레스티드게코, 리키에너스, 가고일게코, 차화게코의 번식 정보를 한곳에서 찾아보는 앱입니다. 종과 암수를 골라 배란·산란 시기, 번식 최소 체중과 나이, 연간 번식 달력, MBD, 난정체, 꼬리 자절 같은 질병의 공통 대처법과 종별 차이를 보고, 내 개체의 체중으로 번식 가능 여부를 확인합니다. 도마뱀붙이 사육 백과, 게코 번식 체크리스트 형태의 앱입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17150f);--ink:light-dark(#1c1a14,#f3efe4);--soft:light-dark(#5c5648,#bdb6a5);--line:light-dark(#e6e0d2,#34302a);--card:light-dark(#f7f4ec,#211e17);--acc:#d9480f;--sp:#f2b632;--spd:#7a5200;
+--c:light-dark(#9fb8d6,#3f5d80);--p:light-dark(#f4a3a3,#9a4a4a);--l:var(--sp);--r:light-dark(#e3ddcf,#3a352c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:14px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 8px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+header .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;flex:none}
+.sbox{position:relative;flex:1 1 260px}
+#q{width:100%;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 18px}
+#res{position:absolute;left:0;right:0;top:50px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgb(0 0 0/.18);max-height:60vh;overflow:auto;display:none}
+#res.on{display:block}
+#res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 16px;min-height:44px}
+#res button:hover,#res button:focus-visible{background:var(--card)}
+#res small{display:block;color:var(--soft);font-size:13px}
+#res mark{background:var(--sp);color:#1c1a14;border-radius:3px;padding:0 2px}
+#res .none{padding:14px 16px;color:var(--soft)}
+
+/* species tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-block:12px 4px;scroll-snap-type:x proximity}
+.tabs button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 16px 4px 6px;border-radius:26px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.tabs button svg{width:54px;height:34px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* hero */
+#hero{background:var(--sp);color:#1c1a14}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:820px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
+#hero h2{font-size:clamp(34px,6vw,52px);margin:0 0 6px}
+.sci{font-style:italic;opacity:.8;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{background:rgb(255 255 255/.45);border-radius:14px;padding:2px 12px;font-size:14px;font-weight:500}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kf div{background:rgb(255 255 255/.5);border-radius:14px;padding:12px 14px}
+.kf b{display:block;font:900 clamp(22px,3vw,30px)/1.1 "Gothic A1",sans-serif}
+.kf span{font-size:14px}
+.stage{aspect-ratio:5/3;width:100%;background:radial-gradient(closest-side,rgb(255 255 255/.55),rgb(255 255 255/0));border-radius:50%}
+.stage svg{width:100%;height:100%}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:6px}
+.cal div{height:54px;border-radius:6px;display:flex;align-items:flex-end;padding:4px 5px;font-size:13px;font-weight:700;color:#1c1a14;overflow:hidden;white-space:nowrap}
+.cal .c{background:var(--c)}.cal .p{background:var(--p)}.cal .l{background:var(--l)}.cal .r{background:var(--r);color:var(--soft)}
+:root:not([data-theme=light]) .cal .c,:root:not([data-theme=light]) .cal .p{color:light-dark(#1c1a14,#f3efe4)}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.calnote{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:18px}
+.calnote div{border-left:4px solid var(--line);padding-left:12px}
+.calnote .tc{border-color:var(--c)}.calnote .tp{border-color:var(--p)}.calnote .tl{border-color:var(--l)}.calnote .tr{border-color:var(--r)}
+
+/* sex switch */
+.sw{display:inline-flex;border:2px solid var(--ink);border-radius:26px;overflow:hidden;margin-bottom:20px}
+.sw button{min-height:44px;min-width:96px;border:0;background:none;font-weight:700;padding:0 18px}
+.sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;padding:18px 20px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin-bottom:6px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 16px 46px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--sp);color:#1c1a14;font-weight:900;display:grid;place-items:center}
+.steps li::after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block}
+.warn{background:light-dark(#fff1e6,#3a2414);border-radius:14px;padding:14px 18px;margin-top:16px}
+.warn b{color:var(--acc)}
+
+/* checker */
+#chk{background:var(--card)}
+.form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:18px}
+.form label{display:flex;flex-direction:column;font-size:14px;font-weight:500;gap:4px}
+.form input,.form select{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;width:150px}
+.meter{margin-bottom:16px}
+.meter .top{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap}
+.bar{position:relative;height:18px;background:var(--r);border-radius:9px;margin-top:6px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--sp)}
+.bar i.no{background:var(--acc)}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink);border-radius:2px}
+.verdict{font:900 clamp(22px,3vw,30px)/1.2 "Gothic A1",sans-serif;margin-bottom:10px}
+.verdict.no{color:var(--acc)}
+
+/* diseases */
+.dtools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{min-height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 4px;min-height:44px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-weight:900;width:18px;flex:none}
+details[open] summary::before{content:"−"}
+summary b{font-size:18px}
+summary small{color:var(--soft);font-size:14px}
+.urg{font-size:13px;border-radius:10px;padding:1px 10px;background:var(--acc);color:#fff;font-weight:700}
+.dbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0 0 18px}
+.dbody h4{margin:0 0 6px;font-size:15px}
+.dbody ul,.dbody ol{margin:0;padding-left:20px}
+.dbody li{margin-bottom:5px}
+.dsp{grid-column:1/-1;background:var(--card);border:3px solid var(--sp);border-radius:16px;padding:16px 20px}
+.dsp h4{font-size:17px}.dsp h5{margin:12px 0 4px;font-size:15px}
+.dbody .cnow{background:light-dark(#fff1e6,#3a2414)}
+footer{background:var(--ink);color:var(--bg)}
+footer p{max-width:70ch}
+.muted{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-block:10px">
+  <div class="wrap">
+    <h1>게코 번식 가이드</h1>
+    <div class="sbox">
+      <input id="q" type="search" placeholder="검색: MBD, 배란, 칼슘주머니, 체중, 인큐 온도…" aria-label="전체 검색" autocomplete="off">
+      <div id="res" role="listbox"></div>
+    </div>
+  </div>
+  <div class="wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="종 선택"></nav></div>
+</header>
+
+<section id="hero" class="band">
+  <div class="wrap">
+    <div>
+      <h2 id="hName"></h2>
+      <div class="sci" id="hSci"></div>
+      <div class="tags" id="hTags"></div>
+      <div class="kf" id="hKf"></div>
+    </div>
+    <div class="stage" id="hArt"></div>
+  </div>
+</section>
+
+<section class="band" id="season">
+  <div class="wrap">
+    <h2 id="calT">연간 번식 달력</h2>
+    <p class="muted">국내 실내 사육 기준의 일반적인 흐름입니다. 개체·사육 환경에 따라 한두 달씩 달라집니다.</p>
+    <div class="cal" id="cal"></div>
+    <div class="mon" id="mon"></div>
+    <div class="calnote" id="calnote"></div>
+  </div>
+</section>
+
+<section class="band" id="sex" style="padding-top:0">
+  <div class="wrap">
+    <h2>암수별 번식 정보</h2>
+    <div class="sw" role="group" aria-label="성별">
+      <button id="bF" aria-pressed="true">암컷</button><button id="bM" aria-pressed="false">수컷</button>
+    </div>
+    <div id="sexBody"></div>
+  </div>
+</section>
+
+<section class="band" id="chk">
+  <div class="wrap">
+    <h2>내 개체 번식 가능 체크</h2>
+    <div class="form">
+      <label>종<select id="cSp"></select></label>
+      <label>성별<select id="cSex"><option value="f">암컷</option><option value="m">수컷</option></select></label>
+      <label>체중 (g)<input id="cW" type="number" inputmode="decimal" min="0" step="0.1"></label>
+      <label>나이 (개월)<input id="cA" type="number" inputmode="numeric" min="0" step="1"></label>
+    </div>
+    <div id="cOut"></div>
+  </div>
+</section>
+
+<section class="band" id="health">
+  <div class="wrap">
+    <h2>질병 대처: MBD부터 난정체까지</h2>
+    <div class="dtools">
+      <button class="chip" id="fSp" aria-pressed="true">선택한 종 관련만</button>
+      <button class="chip" id="fF" aria-pressed="false">암컷 질환</button>
+      <button class="chip" id="fM" aria-pressed="false">수컷 질환</button>
+    </div>
+    <div id="dList"></div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <h3>꼭 기억할 것</h3>
+    <p>여기 적힌 체중·나이·온도는 국내외 브리더들이 통용하는 대략적인 기준입니다. 같은 종이라도 혈통·로케일·몸 상태에 따라 달라지므로, 숫자보다 개체의 컨디션(꼬리·골반 살, 칼슘주머니, 식욕, 체중 추이)이 우선입니다.</p>
+    <p>떨림, 경련, 몸을 못 가누는 증상, 알이 예정일을 넘겨도 나오지 않는 경우, 반음경 탈출은 응급입니다. 파충류 진료가 가능한 동물병원을 미리 알아 두세요. 칼슘·D3·호르몬제는 수의사 처방 없이 임의로 투여하지 마세요.</p>
+  </div>
+</footer>
+
+<script>
+{
+const MO=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const PH={c:'쿨링',p:'합사',l:'산란',r:'휴식'};
+
+const SP=[
+{id:'leopard',ko:'레오파드게코',en:'Leopard gecko',sci:'Eublepharis macularius',color:'#f2b632',pat:'spots',tail:'fat',arb:false,
+ tags:['지상성','야행성','성체 약 45~90g','수명 15~20년'],
+ adult:[45,90],fW:50,fA:12,mW:40,mA:10,
+ clutch:'2알',interval:'15~22일',season:'6~8클러치',inc:'26~32℃',days:'약 35~90일',
+ months:'cplllllllrrc',
+ cool:'12~1월, 6~10주. 바닥 열원을 끄고 21~24℃로 낮춥니다. 쿨링 2주 전부터 금식해 장을 비운 뒤 시작하고, 물은 계속 줍니다.',
+ pair:'2월에 온도를 원래대로 올리고 1~2주 충분히 먹인 뒤 수컷을 암컷 사육장에 넣습니다. 교미 확인 후 분리하거나 짧게 여러 번 합사합니다.',
+ lay:'첫 산란은 교미 후 약 3~4주. 이후 15~22일 간격으로 2알씩 낳습니다. 수컷 없이도 무정란을 낳을 수 있습니다.',
+ rest:'9월 이후 마지막 산란이 끝나면 수컷과 분리하고 체중을 회복시킵니다. 꼬리 두께가 돌아와야 다음 시즌에 들어갑니다.',
+ tsd:'온도성 성 결정: 26~28℃ 대부분 암컷, 29~30℃ 섞임, 31~32℃ 대부분 수컷. 33℃ 이상은 다시 암컷 비율이 오르지만 기형 위험이 커서 피합니다.',
+ sexing:'생후 3~4개월, 약 20g부터 구별합니다. 수컷은 총배설강 위쪽에 V자 모양의 진한 전항문공(preanal pores)과, 꼬리 시작 부분에 두 개의 볼록한 반음경 돌기가 있습니다. 암컷은 전항문공이 희미한 점으로만 보이고 돌기가 없습니다. 루페(10배)를 쓰면 확실합니다.',
+ f:{age:'12개월 이상, 첫 번식은 15~18개월 권장',wt:'최소 50g, 55~60g 이상이면 안전',cond:'꼬리가 몸통 폭만큼 두껍고, 골반 뼈가 드러나지 않아야 합니다.',
+  ov:[['쿨링 해제','온도를 올리고 1~2주 지나면 식욕이 크게 늘고 난포가 자라기 시작합니다.'],['난포 확인','배를 아래에서 비추면 양쪽에 분홍빛이 도는 둥근 난포 두 개가 보입니다. 이때가 배란 직전으로, 합사 적기입니다.'],['교미·수정','합사 후 수컷이 꼬리를 떨며 목을 물고 교미합니다. 한 번 교미로 한 시즌 대부분을 수정할 수 있습니다.'],['알 형성','교미 후 2~3주면 배 속 알이 하얗고 길쭉하게 보이며, 산란 3~5일 전부터 먹이를 거부합니다.'],['산란','교미 후 3~4주에 촉촉한 산란상자를 파고 2알을 낳습니다. 산란 직후 칼슘 더스팅을 늘리고 충분히 먹입니다.'],['반복','15~22일 간격으로 다음 클러치가 이어집니다. 꼬리가 얇아지면 시즌을 일찍 끝냅니다.']],
+  tips:['첫 시즌은 4~5클러치에서 멈추면 회복이 빠릅니다.','산란상자: 젖은 버미큘라이트나 피트모스를 5cm 이상, 은신처 겸용으로 따뜻한 쪽에 둡니다.','수컷이 없어도 배란·무정란 산란을 하므로 단독 사육 암컷도 칼슘 보충과 산란상자가 필요합니다.','배란은 됐는데 알이 되지 않는 난포정체가 레오파드에 흔합니다. 질병 항목을 참고하세요.']},
+ m:{age:'9~12개월 이상',wt:'최소 40g, 45g 이상 권장',cond:'전항문공에서 왁스 같은 분비물이 나오고, 암컷에게 꼬리를 빠르게 떠는 행동(테일 래틀)을 보입니다.',
+  tips:['한 마리가 암컷 4~6마리까지 담당할 수 있지만, 한 번에 한 마리씩 합사하세요.','수컷끼리는 절대 같이 두지 않습니다. 심하게 싸웁니다.','번식기 중 체중이 10% 이상 빠지면 합사를 멈추고 쉬게 합니다.','주 1회 반음경 쪽에 하얀 정액 마개가 끼어 있지 않은지 확인합니다.']}},
+
+{id:'fattail',ko:'펫테일게코',en:'African fat-tailed gecko',sci:'Hemitheconyx caudicinctus',color:'#c98f5c',pat:'bands',tail:'fat',arb:false,
+ tags:['지상성','야행성','성체 약 40~75g','습도 50~70%'],
+ adult:[40,75],fW:45,fA:18,mW:35,mA:12,
+ clutch:'2알',interval:'3~6주',season:'3~5클러치',inc:'27~32℃',days:'약 45~75일',
+ months:'plllllrrrrcc',
+ cool:'11~12월, 4~8주. 21~24℃로 낮추고 쿨링 2주 전부터 금식합니다. 레오파드보다 습한 은신처가 꼭 필요합니다.',
+ pair:'1월에 온도를 올리고 잘 먹인 뒤 합사합니다. 레오파드보다 반응이 느려 며칠 같이 두는 경우가 많습니다.',
+ lay:'첫 산란은 합사 후 약 3~5주. 3~6주 간격으로 2알씩, 한 시즌 3~5클러치입니다.',
+ rest:'6월 이후는 휴식기입니다. 수컷과 분리하고, 꼬리 두께를 회복시킨 뒤 가을 쿨링으로 넘어갑니다.',
+ tsd:'온도성 성 결정: 약 28℃ 이하 대부분 암컷, 31~32℃ 대부분 수컷, 그 사이는 섞입니다.',
+ sexing:'생후 약 6개월부터 구별합니다. 수컷은 V자 전항문공과 꼬리 기저부의 반음경 돌기가 뚜렷합니다. 레오파드보다 늦게 드러나므로 8~10개월에 다시 확인하세요.',
+ f:{age:'18개월 이상 권장 (최소 12개월)',wt:'최소 45g, 50g 이상이면 안전',cond:'꼬리가 통통하고 몸통보다 넓게 보여야 합니다. 꼬리에 저장된 지방이 산란 에너지원입니다.',
+  ov:[['쿨링 해제','1월에 온도를 올리면 2~3주 안에 난포가 자랍니다.'],['난포 확인','배에 둥근 난포 두 개가 비치면 합사합니다.'],['교미','레오파드보다 조용히 진행돼 못 보고 지나치기 쉽습니다. 합사 후 며칠 관찰합니다.'],['알 형성','교미 후 2~4주면 알이 하얗게 비치고, 식욕이 떨어지며 습식 은신처를 자주 팝니다.'],['산란','촉촉한 산란상자(습식 은신처)에 2알을 낳습니다. 건조하면 난정체 위험이 커집니다.'],['반복','3~6주 간격으로 이어지고, 3~5클러치 후 자연스럽게 멈춥니다.']],
+  tips:['탈피·산란 모두 습도에 민감합니다. 습식 은신처를 항상 촉촉하게 유지하세요.','첫 시즌은 3클러치 정도로 제한하면 안전합니다.','꼬리가 갑자기 얇아지면 크립토스포리디움을 의심하고 바로 격리합니다.']},
+ m:{age:'12개월 이상',wt:'최소 35g, 40g 이상 권장',cond:'전항문공이 진하게 차오르고 반음경 돌기가 크게 부풉니다.',
+  tips:['수컷 1 : 암컷 2~4 정도가 적당합니다.','수컷끼리 합사 금지.','번식기 체중 감소가 10%를 넘으면 쉬게 합니다.','습도가 낮으면 반음경 쪽 탈피 찌꺼기가 끼기 쉬워 주기적으로 확인합니다.']}},
+
+{id:'crested',ko:'크레스티드게코',en:'Crested gecko',sci:'Correlophus ciliatus',color:'#ec8a3c',pat:'crest',tail:'thin',arb:true,
+ tags:['교목성','뉴칼레도니아','성체 약 35~60g','적정 22~26℃'],
+ adult:[35,60],fW:40,fA:15,mW:35,mA:12,
+ clutch:'2알',interval:'30~45일',season:'6~10클러치',inc:'22~26℃',days:'약 60~120일',
+ months:'ccplllllllrc',
+ cool:'12~2월, 2~3개월. 18~21℃, 조명 10~11시간으로 줄이고 급여량도 줄입니다. 암컷 칼슘을 회복시키는 가장 중요한 시기입니다.',
+ pair:'3월에 온도를 22~26℃, 조명 12~14시간으로 되돌리고 합사합니다. 2~4주 함께 두면 충분합니다.',
+ lay:'첫 산란은 합사 후 30~45일. 이후 30~45일 간격으로 2알씩, 쉬지 않으면 10클러치 이상 낳기도 합니다.',
+ rest:'10~11월 마지막 산란 후 쿨링 전까지 칼슘 회복에 집중합니다. 정자를 몇 달 저장하므로 수컷을 빼도 유정란이 이어질 수 있습니다.',
+ tsd:'온도성 성 결정은 확인되지 않았습니다. 온도로 성별을 고를 수 없습니다. 28℃ 이상은 배아가 죽기 쉽습니다.',
+ sexing:'생후 6~9개월, 약 15~20g부터 구별합니다. 수컷은 꼬리 기저부의 반음경 돌기 두 개가 뚜렷하고, 루페로 보면 V자 전항문공이 보입니다. 돌기는 20~25g 이후 확실해집니다. 유리벽에 붙었을 때 아래에서 보면 편합니다.',
+ f:{age:'15~18개월 이상',wt:'최소 40g, 45g 이상이면 안전',cond:'입천장 양쪽의 칼슘주머니(내림프낭)가 하얗게 차 있어야 합니다. 입을 벌렸을 때 목 안쪽 양옆의 흰 덩어리입니다.',
+  ov:[['봄 신호','온도와 조명 시간이 늘어나면 2~4주 안에 배란이 시작됩니다.'],['교미','수컷이 암컷 목덜미를 물고 교미합니다. 짖는 소리(처핑)가 들리기도 합니다.'],['알 형성','합사 후 3~5주면 배 아래에서 하얀 알 두 개의 윤곽이 보입니다.'],['산란 직전','산란 1~2일 전부터 밤에 바닥을 돌아다니며 땅을 파고, 먹이를 거부합니다.'],['산란','바닥재나 산란상자(촉촉한 코코피트·피트모스)에 묻습니다. 사육장 바닥 전체를 확인하세요.'],['반복과 휴식','30~45일 간격으로 이어집니다. 칼슘주머니가 작아지면 그해 번식을 멈춥니다.']],
+  tips:['칼슘주머니를 산란마다 확인하세요. 비어 가면 수컷 분리 후 쿨링을 앞당깁니다.','완전식(CGD)에 칼슘이 들어 있지만, 번식기에는 칼슘 더스팅한 곤충을 주 1~2회 더합니다.','수컷이 없어도 무정란을 낳을 수 있습니다.','한 해 6~8클러치에서 끊으면 수명과 다음 해 컨디션에 좋습니다.']},
+ m:{age:'12개월 이상',wt:'최소 35g, 40g 이상 권장',cond:'반음경 돌기가 크게 부풀고, 밤에 처핑 소리와 활발한 탐색 행동이 늘어납니다.',
+  tips:['수컷 1 : 암컷 2~4. 합사는 2~4주 후 분리합니다.','수컷이 목을 물어 상처가 날 수 있으니 합사 첫날 밤을 관찰하세요.','꼬리는 한 번 떨어지면 재생되지 않습니다. 놀라게 하지 마세요.','수컷끼리는 영역 싸움을 합니다.']}},
+
+{id:'leachianus',ko:'리키에너스',en:'New Caledonian giant gecko',sci:'Rhacodactylus leachianus',color:'#a3a27c',pat:'mottle',tail:'stub',arb:true,
+ tags:['교목성','세계 최대 게코','성체 약 150~500g','로케일별 크기 차이'],
+ adult:[150,500],fW:150,fA:36,mW:140,mA:30,
+ clutch:'1~2알',interval:'4~8주',season:'2~5클러치',inc:'22~27℃',days:'약 60~120일',
+ months:'ccpplllllrrc',
+ cool:'12~2월. 낮 20~22℃, 밤 16~18℃, 조명 10시간. 대형 개체라 체중 변화를 저울로 기록하세요.',
+ pair:'3~4월. 리키는 궁합이 중요해 평생 짝(페어)으로 함께 두는 경우가 많습니다. 처음엔 짧게 합사해 공격성을 확인합니다.',
+ lay:'5~9월. 4~8주 간격으로 1~2알, 해마다 2~5클러치. 성장과 번식이 모두 느립니다.',
+ rest:'10월 이후 쉽니다. 큰 체구라 칼슘 소모가 크므로 시즌 사이 회복 기간을 넉넉히 둡니다.',
+ tsd:'온도성 성 결정은 확인되지 않았습니다. 22~26℃의 안정적인 온도가 부화율에 가장 좋습니다.',
+ sexing:'성장이 느려 1.5~2년, 100g 전후가 돼야 반음경 돌기가 확실해집니다. 어릴 때 판정은 틀리기 쉬우니 성별 미정으로 키우는 게 일반적입니다.',
+ f:{age:'3년 이상',wt:'소형 로케일(누아나, 모로 등) 최소 150g, 그랑테르 등 대형 로케일 250g 이상',cond:'골반과 꼬리 기저부에 살이 충분하고, 칼슘주머니가 차 있어야 합니다.',
+  ov:[['봄 신호','쿨링 후 온도·조명을 올리면 4~6주에 걸쳐 천천히 배란합니다.'],['페어링','기존 페어는 함께 두고, 새 페어는 짧게 여러 번 합사해 반응을 봅니다.'],['교미','밤에 수컷이 목덜미를 물고 교미합니다. 큰 체구라 상처가 깊을 수 있습니다.'],['알 형성','교미 후 4~8주에 걸쳐 알이 비칩니다.'],['산란','깊고 촉촉한 산란상자(10cm 이상)에 1~2알을 낳습니다.'],['휴식','2~5클러치 후 자연히 멈춥니다. 무리하게 클러치를 늘리지 않습니다.']],
+  tips:['로케일마다 성체 크기가 달라 체중 기준도 다릅니다. 부모 로케일 정보를 꼭 확인하세요.','오래 사는 종(20년 이상)이라 첫 번식을 늦출수록 이득입니다.','칼슘 더스팅 곤충과 완전식을 함께 급여합니다.']},
+ m:{age:'2.5~3년 이상',wt:'최소 140g, 로케일 성체 크기의 70% 이상',cond:'반음경 돌기가 크고 단단하며, 밤에 짖거나 으르렁대는 소리가 늘어납니다.',
+  tips:['1 : 1 페어가 기본입니다. 궁합이 맞지 않으면 심하게 다칩니다.','합사 첫날은 반드시 지켜보고, 피가 나면 즉시 분리합니다.','성체 수컷끼리 합사는 치명적입니다.']}},
+
+{id:'gargoyle',ko:'가고일게코',en:'Gargoyle gecko',sci:'Rhacodactylus auriculatus',color:'#c77f62',pat:'stripes',tail:'thin',arb:true,
+ tags:['교목성','뉴칼레도니아','성체 약 50~80g','꼬리 재생됨'],
+ adult:[50,80],fW:45,fA:18,mW:40,mA:15,
+ clutch:'2알',interval:'30~45일',season:'4~8클러치',inc:'22~26℃',days:'약 60~100일',
+ months:'ccplllllllrc',
+ cool:'12~2월, 2~3개월. 18~21℃, 조명 10~11시간. 크레스티드와 같은 방식입니다.',
+ pair:'3월. 가고일 수컷은 공격성이 강해 교미 중 꼬리·목을 심하게 물기도 합니다. 감독 아래 짧게 합사합니다.',
+ lay:'첫 산란은 합사 후 30~45일. 30~45일 간격으로 2알씩, 한 해 4~8클러치입니다.',
+ rest:'10월 이후 휴식. 정자 저장이 있어 수컷을 분리해도 유정란이 이어질 수 있습니다.',
+ tsd:'온도성 성 결정은 확실히 입증되지 않았습니다. 22~26℃를 유지하세요.',
+ sexing:'생후 6~9개월부터 구별합니다. 수컷은 반음경 돌기가 일찍 크게 드러나는 편이고, 전항문공도 뚜렷합니다.',
+ f:{age:'18~24개월 이상',wt:'최소 45g, 55g 이상이면 안전',cond:'칼슘주머니가 차 있고, 이전 시즌의 물린 상처가 모두 나아 있어야 합니다.',
+  ov:[['봄 신호','온도·조명을 올리면 2~4주에 배란이 시작됩니다.'],['교미','수컷이 거칠게 물며 교미합니다. 꼬리를 잃을 수 있으니 처음부터 지켜봅니다.'],['알 형성','합사 후 3~5주에 알 윤곽이 비칩니다.'],['산란','촉촉한 바닥재나 산란상자에 2알. 바닥을 파는 흔적이 보이면 곧 낳습니다.'],['반복','30~45일 간격. 칼슘주머니가 줄면 중단합니다.']],
+  tips:['꼬리가 재생되긴 하지만 원래 모양으로 돌아오지 않습니다.','교미 후 상처가 있으면 산란 전까지 깨끗한 키친타월 바닥으로 관리합니다.','크레스티드보다 곤충 선호가 강하니 칼슘 더스팅 곤충을 꾸준히 급여합니다.']},
+ m:{age:'15~18개월 이상',wt:'최소 40g, 50g 이상 권장',cond:'반음경 돌기가 크게 부풀고 공격적인 반응(입 벌리기, 짖기)이 늘어납니다.',
+  tips:['1 : 1 또는 1 : 2. 한 사육장에 암컷 여러 마리를 오래 두지 않습니다.','합사는 교미 확인 후 바로 분리하는 방식이 안전합니다.','수컷끼리는 절대 합사하지 않습니다.']}},
+
+{id:'chahoua',ko:'차화게코',en:'Chahoua gecko',sci:'Mniarogekko chahoua',color:'#8fae8a',pat:'moss',tail:'thin',arb:true,
+ tags:['교목성','이끼 무늬','성체 약 60~120g','본토·파인섬 로케일'],
+ adult:[60,120],fW:70,fA:24,mW:60,mA:20,
+ clutch:'2알',interval:'4~6주',season:'3~5클러치',inc:'22~26℃',days:'약 70~120일',
+ months:'ccpllllllrrc',
+ cool:'12~2월. 18~21℃, 조명 10~11시간. 습도는 계속 유지합니다.',
+ pair:'3월. 비교적 온순하지만 개체 차가 커서 첫 합사는 지켜봅니다.',
+ lay:'4~9월. 4~6주 간격으로 2알, 한 해 3~5클러치입니다.',
+ rest:'10월 이후 휴식과 체중 회복. 몸집이 크고 성장이 느려 회복도 오래 걸립니다.',
+ tsd:'온도성 성 결정은 확인되지 않았습니다. 22~26℃에서 안정적으로 부화합니다.',
+ sexing:'생후 12~18개월, 약 35~40g부터 반음경 돌기가 보입니다. 크레스티드보다 늦게 드러납니다.',
+ f:{age:'24개월 이상',wt:'본토 로케일 최소 70g(80g 이상 권장), 소형 파인섬 로케일은 약 55~60g 이상',cond:'칼슘주머니가 차 있고 골반 주변이 통통해야 합니다.',
+  ov:[['봄 신호','온도·조명을 올리면 3~5주에 배란합니다.'],['교미','밤에 짧게 교미합니다. 목에 가벼운 물린 자국이 생길 수 있습니다.'],['알 형성','교미 후 4~6주에 알 윤곽이 비칩니다.'],['산란','이끼나 촉촉한 코코피트를 깊게 깐 산란상자에 2알을 묻습니다.'],['반복','4~6주 간격, 3~5클러치 후 휴식합니다.']],
+  tips:['성장이 느린 종이라 첫 번식을 서두르지 않습니다.','완전식 + 칼슘 더스팅 곤충 + 과일(소량)을 함께 줍니다.','로케일에 따라 성체 크기가 달라 기준 체중도 달라집니다.']},
+ m:{age:'20~24개월 이상',wt:'최소 60g, 70g 이상 권장',cond:'반음경 돌기가 확실히 부풀고 밤 활동이 늘어납니다.',
+  tips:['1 : 1 ~ 1 : 2가 적당합니다.','수컷끼리 합사 금지.','번식기 체중이 10% 이상 빠지면 분리해 쉬게 합니다.']}}
+];
+
+/* diseases: s = all or species ids, x = a/f/m, sp = per-species differences */
+const DZ=[
+{n:'MBD (대사성 골질환)',s:'all',x:'a',u:1,sum:'칼슘·D3 부족으로 뼈가 약해지는 병. 번식 암컷과 어린 개체에 가장 흔합니다.',
+ sg:['턱이 말랑하거나 고무처럼 휘어짐','다리가 휘거나 굵어짐, 관절 붓기','척추·꼬리가 꺾임','몸을 바닥에서 들지 못하고 배를 끌며 걸음','떨림, 경련, 식욕 감소'],
+ now:['즉시 파충류 진료 병원에서 X-ray와 혈중 칼슘 검사를 받습니다.','수의사가 처방한 액상 칼슘·주사로 치료합니다. D3를 임의로 많이 주면 중독됩니다.','적정 온도를 유지해 소화·흡수를 돕습니다.','암컷이면 바로 수컷과 분리하고 번식을 중단합니다.'],
+ no:['뼈 변형은 돌아오지 않습니다. 치료 목표는 진행을 멈추는 것입니다.','회복된 개체도 번식은 최소 1년 이상 미루거나 시키지 않습니다.'],
+ pv:['먹이곤충에 24시간 이상 거트로딩','저출력 UVB(5~6%)와 그늘 공간 검토','번식 암컷은 산란 사이 칼슘 공급을 늘리고 시즌 클러치 수 제한'],
+ sp:{leopard:['곤충만 먹는 종이라 칼슘은 전부 더스팅으로 들어갑니다. 매 급여 칼슘(D3 없음), 주 1~2회 D3 포함 칼슘. 사육장에 칼슘 그릇을 따로 두기도 합니다.','초기 신호는 꼬리가 물결처럼 꺾이거나, 걸을 때 몸통이 바닥에 끌리는 것입니다.','회복 중에는 키친타월 바닥과 낮은 은신처로 바꿉니다.'],
+  fattail:['레오파드와 같은 곤충 전용 종이라 더스팅이 유일한 칼슘원입니다.','UVB 없이 키우는 경우가 많아 D3 포함 칼슘을 빼먹으면 빨리 옵니다.','꼬리가 꺾이거나 턱이 말랑하면 의심합니다.'],
+  crested:['완전식(CGD)이 주식이라, 과일·이유식만 먹이거나 오래된 사료를 쓰면 MBD가 옵니다.','첫 신호는 벽을 못 오르고 자주 떨어지는 것, 그리고 플로피테일입니다.','회복 중에는 사육장 높이를 낮추고 바닥에 가까운 가지와 잎을 늘려 낙상을 막습니다.','입천장 칼슘주머니가 비어 있으면 칼슘이 이미 부족한 상태입니다.'],
+  gargoyle:['완전식 + 칼슘 더스팅 곤충을 함께 먹는 종입니다. 곤충을 많이 먹는 개체는 더스팅을 빼먹으면 빨리 옵니다.','벽을 못 오르고 떨어지는 것이 첫 신호인 경우가 많습니다.','회복 중에는 사육장 높이를 낮춥니다.'],
+  leachianus:['몸이 무거워 MBD로 뼈가 약해지면 떨어질 때 골절 위험이 큽니다. 회복 중에는 높이를 크게 낮춥니다.','성장이 느려 증상이 천천히 드러나니, 어릴 때부터 정기적으로 체중과 걸음걸이를 기록합니다.','완전식 + 칼슘 더스팅 곤충을 함께 급여합니다.'],
+  chahoua:['완전식 + 곤충 + 소량의 과일을 먹는 종이라, 과일 비중이 커지면 칼슘:인 비율이 무너집니다.','꼬리를 감고 매달리는 힘이 약해지거나 자주 떨어지면 의심합니다.','회복 중에는 사육장 높이를 낮춥니다.']}},
+
+{n:'산란 후 칼슘 고갈',s:'all',x:'f',u:0,sum:'산란이 반복되며 몸에 저장된 칼슘이 바닥나는 상태. MBD의 전 단계입니다.',
+ sg:['알 껍질이 얇거나 말랑함','발가락·몸의 미세한 떨림','산란 후 체중이 회복되지 않음'],
+ now:['수컷을 즉시 분리합니다.','칼슘 더스팅 횟수를 늘리고(매 급여), D3 포함 칼슘을 주 2회로.','먹이 양을 늘려 체중부터 회복합니다.','떨림이 있으면 병원에서 혈중 칼슘을 확인합니다.','필요하면 쿨링을 앞당겨 산란을 멈춥니다.'],
+ no:['수컷을 빼도 정자를 저장하는 종은 몇 번 더 낳을 수 있으니 그 기간에도 칼슘을 유지합니다.'],
+ pv:['산란마다 체중 기록','첫 시즌은 클러치 수를 일부러 줄이기','겨울 쿨링으로 해마다 회복기 확보'],
+ sp:{leopard:['칼슘주머니가 없는 종이라 꼬리 두께와 체중으로 판단합니다. 꼬리가 몸통보다 얇아지면 시즌을 끝냅니다.','15~22일 간격으로 낳아 회복 기간이 짧은 편이라 고갈이 빠릅니다.'],
+  fattail:['꼬리 두께와 체중으로 판단합니다. 꼬리가 갑자기 얇아지면 칼슘 고갈과 함께 크립토스포리디움도 의심합니다.','산란 간격이 3~6주로 레오파드보다 길어 회복할 시간은 조금 더 있습니다.'],
+  crested:['입을 벌렸을 때 목 안쪽 양옆의 흰 칼슘주머니로 확인합니다. 작아지거나 사라지면 그해 번식을 멈춥니다.','정자를 몇 달 저장하므로 수컷을 빼도 산란이 이어질 수 있습니다.'],
+  gargoyle:['칼슘주머니로 확인합니다. 크레스티드보다 덜 도드라져 보일 수 있으니 시즌 전 상태를 사진으로 남겨 비교합니다.','정자 저장이 있어 분리 후에도 산란이 이어질 수 있습니다.'],
+  leachianus:['칼슘주머니로 확인합니다. 알이 크고 무거워 한 클러치마다 칼슘 소모가 큽니다.','클러치 수가 적은 대신 회복도 느려서 시즌 사이 휴식을 넉넉히 둡니다.'],
+  chahoua:['칼슘주머니로 확인합니다.','성장이 느린 종이라 한 시즌 무리하면 다음 해까지 회복이 늦어집니다.']}},
+
+{n:'난정체 (에그바인딩)',s:'all',x:'f',u:1,sum:'알이 만들어졌는데 낳지 못하는 상태. 치료가 늦으면 목숨을 잃습니다.',
+ sg:['평소 산란 간격보다 1~2주가 지나도 알이 배에 그대로 보임','계속 땅을 파다가 멈추기를 반복','무기력, 완전한 거식, 배가 단단하게 부풂','힘을 주는 자세, 총배설강이 붓거나 알 일부가 보임'],
+ now:['산란 장소를 점검합니다(아래 종별 내용 참고). 조용하고 어두운 곳이어야 합니다.','미지근한(28~30℃) 얕은 물에 15~20분 목욕시켜 긴장을 풀어 줍니다. 꼭 옆에서 지켜봅니다.','적정 온도를 유지합니다. 추우면 수축이 약해집니다.','24~48시간 안에 진전이 없거나 무기력하면 바로 병원. X-ray로 알 위치를 확인합니다.'],
+ no:['손으로 배를 눌러 알을 짜내지 마세요. 난관이 파열됩니다.','옥시토신 등 호르몬제는 칼슘 상태를 확인한 수의사만 사용합니다.'],
+ pv:['산란 2주 전부터 산란 장소 상시 비치','칼슘 충분히, 저체중·어린 암컷 번식 금지','탈수 방지: 물그릇·분무 관리'],
+ sp:{leopard:['뚜껑 있는 산란상자에 젖은 버미큘라이트·피트모스를 5cm 이상 깔고 따뜻한 쪽에 둡니다.','산란상자가 마르거나 차가우면 낳기를 미룹니다.'],
+  fattail:['습식 은신처가 곧 산란 장소입니다. 레오파드보다 습한 바닥재를 좋아해 건조하면 난정체 위험이 커집니다.'],
+  crested:['사육장 바닥에 내려와 낳습니다. 바닥재 한쪽 또는 산란상자에 촉촉한 코코피트를 5cm 이상 깔아 둡니다.','바닥이 키친타월뿐이면 낳을 곳이 없어 알을 붙잡고 있게 됩니다.'],
+  gargoyle:['크레스티드처럼 바닥에 내려와 낳습니다. 촉촉하고 깊은 바닥재 공간이 필요합니다.','교미 상처가 있는 암컷은 스트레스로 산란을 미루기 쉽습니다.'],
+  leachianus:['알이 크기 때문에 10cm 이상 깊은 산란상자가 필요합니다.','1알만 남아 있는 경우도 있으니 한 알 낳은 뒤에도 배를 확인합니다.'],
+  chahoua:['이끼나 촉촉한 코코피트를 깊게 깐 산란상자를 좋아합니다.','바닥 근처에 잎으로 가린 조용한 공간을 만들어 줍니다.']}},
+
+{n:'난포정체 (배란 전 난포 정체)',s:['leopard','fattail'],x:'f',u:0,sum:'난포가 자랐지만 배란되지 않고 배 속에 남는 상태.',
+ sg:['배 양옆에 노랗거나 주황빛의 둥근 덩어리가 몇 주째 보임','알 껍질 형태로 변하지 않음','처음엔 체중이 늘다가 식욕이 떨어지고 살이 빠짐','배가 비정상적으로 부풂'],
+ now:['1~2주 정도의 식욕 저하는 배란기에 정상일 수 있으니 체중을 매일 기록합니다.','체중이 계속 줄면 병원에서 초음파로 난포·알을 구별합니다.','가벼운 경우 저절로 흡수되기도 하지만, 염증이 생기면 난소 제거 수술이 필요합니다.'],
+ no:['산란상자를 넣어 준다고 해결되지 않습니다. 알이 아닌 난포이기 때문입니다.'],
+ pv:['번식시키지 않는 암컷도 시즌 중 체중 추이 관찰','적정 체중 유지(과비만 주의)'],
+ sp:{leopard:['파충류 병원에서 가장 자주 보고되는 레오파드 암컷 질환 중 하나입니다.','수컷 없이 단독으로 키우는 암컷, 과체중 암컷에서 잘 생깁니다.'],
+  fattail:['레오파드보다는 보고가 적지만 같은 원리로 생깁니다.','배가 비정상적으로 불러 있는데 알 윤곽이 보이지 않으면 초음파를 받아 봅니다.']}},
+
+{n:'꼬리 자절',s:'all',x:'a',u:0,sum:'놀라거나 물렸을 때 스스로 꼬리를 끊는 것. 재생 여부와 번식에 미치는 영향이 종마다 다릅니다.',
+ sg:['꼬리가 떨어져 나가고 끊긴 자리에 붉은 단면이 보임','떨어진 꼬리가 한동안 꿈틀거림'],
+ now:['다른 개체와 분리하고, 바닥을 깨끗한 키친타월로 바꿔 흙·이끼가 상처에 붙지 않게 합니다.','출혈은 보통 금방 멈춥니다. 단면을 생리식염수로 가볍게 씻습니다.','상처가 붓거나 고름이 생기면 병원에 갑니다.'],
+ no:['상처에 연고·밴드를 임의로 쓰지 마세요.','떨어진 꼬리는 다시 붙지 않습니다.'],
+ pv:['꼬리를 잡지 않고 몸통을 받쳐 듭니다','합사·청소 때 놀라지 않게 천천히 움직입니다'],
+ sp:{leopard:['재생됩니다. 다만 짧고 뭉툭하며 무늬가 단순해집니다.','꼬리가 지방 저장고라, 번식 시즌 직전·중에 잃으면 에너지가 크게 모자랍니다. 그 시즌은 번식을 쉬고 먹이를 늘립니다.'],
+  fattail:['재생됩니다. 다시 자란 꼬리는 둥글고 무늬가 다릅니다.','레오파드처럼 꼬리가 지방 저장고라서, 잃은 암컷은 꼬리가 어느 정도 다시 찰 때까지 번식을 미룹니다.'],
+  crested:['재생되지 않습니다. 한 번 떨어지면 꼬리 없는 상태(프로그벗)로 평생 지냅니다.','꼬리에 지방을 저장하지 않아 건강·번식에는 큰 영향이 없습니다. 상처만 아물면 됩니다.','놀라면 쉽게 끊으므로 핸들링과 합사 때 특히 조심합니다.'],
+  gargoyle:['재생됩니다. 다시 자란 꼬리는 짧고 끝이 둥글며 무늬가 다릅니다.','합사 중 다른 개체가 꼬리를 물어 끊는 경우가 많습니다. 꼬리가 없어지면 합사 상대부터 의심합니다.'],
+  leachianus:['원래 꼬리가 짧고 굵으며 잘 끊지 않는 편입니다. 끊어지면 재생되지만 모양이 다릅니다.','몸이 무거워 핸들링 중 떨어뜨렸을 때 끊는 경우가 많으니 낮은 위치에서 다룹니다.'],
+  chahoua:['꼬리로 나뭇가지를 감는 종이라 꼬리를 잃으면 한동안 오르기가 서툴러집니다. 가지를 낮고 촘촘하게 배치합니다.','재생은 되지만 짧고 모양이 다릅니다.']}},
+
+{n:'반음경 탈출 · 정액 마개',s:'all',x:'m',u:1,sum:'수컷 생식기가 빠져나와 들어가지 않거나, 굳은 정액이 막는 문제. 번식기 수컷에 흔합니다.',
+ sg:['총배설강 옆으로 붉거나 분홍빛 조직이 튀어나와 있음(탈출)','꼬리 기저부 한쪽이 유난히 불룩하고, 하얗거나 노란 왁스형 덩어리가 보임(정액 마개)','배변 어려움, 그 부위를 자주 핥음'],
+ now:['탈출: 조직이 마르지 않게 생리식염수나 진한 설탕물로 적셔 부기를 줄이고, 젖은 키친타월 바닥 위에 둡니다. 몇 시간 안에 병원에 갑니다.','정액 마개: 미지근한 물에 10분 목욕시킨 뒤 젖은 면봉으로 아래 방향으로 살살 밀어냅니다. 안 나오면 병원.'],
+ no:['튀어나온 조직을 손으로 억지로 밀어 넣지 마세요.'],
+ pv:['번식기 수컷은 주 1회 꼬리 기저부 확인','충분한 습도 유지','탈피 후 반음경 쪽에 허물이 남지 않았는지 확인'],
+ sp:{leopard:['모래·칼슘샌드 바닥이면 입자가 조직에 붙어 탈출과 감염이 잘 생깁니다. 번식 수컷은 타일이나 키친타월 바닥이 안전합니다.'],
+  fattail:['습도가 낮으면 반음경 쪽 탈피 찌꺼기가 끼기 쉽습니다. 습식 은신처를 꼭 유지합니다.'],
+  crested:['한 시즌에 여러 암컷과 합사하면 정액 마개가 잘 생깁니다. 합사 사이 수컷을 쉬게 합니다.','바닥재가 흙·이끼라면 탈출 시 즉시 키친타월로 바꿉니다.'],
+  gargoyle:['크레스티드와 같습니다. 교미가 거칠어 반음경 주변 상처도 함께 확인합니다.'],
+  leachianus:['반음경이 커서 탈출 시 조직이 빨리 마릅니다. 바로 적셔 두고 지체 없이 병원에 갑니다.'],
+  chahoua:['흔하지 않지만 번식기에는 주 1회 확인합니다.']}},
+
+{n:'번식기 수컷 체중 감소',s:'all',x:'m',u:0,sum:'번식기 수컷은 먹는 것보다 암컷에 집중해 살이 빠지기 쉽습니다.',
+ sg:['시즌 전 대비 체중 10% 이상 감소','거식이 1~2주 이상 이어짐'],
+ now:['합사를 멈추고 단독으로 쉬게 합니다.','먹이를 충분히, 칼슘 더스팅과 함께 급여합니다.','2주 이상 거식하면 병원에서 기생충 검사.'],
+ no:['살이 빠진 수컷으로 시즌을 이어가지 않습니다.'],
+ pv:['번식기에 주 1회 체중 기록','한 시즌에 맡기는 암컷 수 줄이기'],
+ sp:{leopard:['꼬리가 얇아지는 것이 가장 빠른 신호입니다.','암컷 여러 마리를 맡기는 경우가 많아 가장 흔하게 생깁니다.'],
+  fattail:['꼬리가 얇아지는 것으로 먼저 보입니다.'],
+  crested:['골반 뼈가 도드라지는 것으로 보입니다. 처핑하며 밤새 돌아다니는 시기에 특히 빠집니다.'],
+  gargoyle:['골반 뼈가 도드라지는 것으로 보입니다.'],
+  leachianus:['체중이 커서 눈으로는 잘 안 보입니다. 반드시 저울로 확인합니다.'],
+  chahoua:['골반 주변이 꺼지는 것으로 보입니다. 회복이 느린 종이라 일찍 쉬게 합니다.']}},
+
+{n:'교미 상처',s:'all',x:'a',u:0,sum:'수컷이 목덜미를 물며 교미하는 종에서 생깁니다. 무는 강도가 종마다 크게 다릅니다.',
+ sg:['목·머리·옆구리의 물린 자국, 피부 찢김','합사 후 숨어서 나오지 않음'],
+ now:['즉시 분리합니다.','상처를 생리식염수로 씻고, 수의사 안내에 따라 희석한 소독제를 바릅니다.','나을 때까지 키친타월 바닥으로 바꿔 흙·이끼가 붙지 않게 합니다.','깊거나 붉게 붓고 고름이 생기면 병원.'],
+ no:['상처가 다 낫기 전에 다시 합사하지 않습니다.'],
+ pv:['첫 합사는 반드시 지켜보기','은신처와 잎을 넉넉히 넣어 암컷이 피할 곳 마련'],
+ sp:{leopard:['보통 목덜미에 가벼운 자국 정도입니다. 피가 날 정도면 그 수컷과의 합사를 짧게 줄입니다.'],
+  fattail:['비교적 온순하게 교미해 큰 상처는 드뭅니다.'],
+  crested:['목 피부가 찢어지는 경우가 가끔 있습니다. 암컷이 놀라 꼬리를 끊으면 재생되지 않으니 첫날 밤을 지켜봅니다.'],
+  gargoyle:['여섯 종 중 가장 거칩니다. 목뿐 아니라 꼬리·다리를 물어 뜯기도 합니다. 교미 확인 후 바로 분리하는 방식이 안전합니다.'],
+  leachianus:['턱 힘이 매우 강해 상처가 깊고, 궁합이 안 맞으면 치명적일 수 있습니다. 피가 나면 즉시 분리합니다.'],
+  chahoua:['비교적 온순하지만 개체 차가 큽니다. 첫 합사는 지켜봅니다.']}},
+
+{n:'크립토스포리디움',s:['leopard','fattail'],x:'a',u:1,sum:'전염성이 강한 소화기 원충 감염. 치료가 어렵고 사육장 전체로 번집니다.',
+ sg:['잘 먹는데도 체중이 급격히 줄어듦','소화되지 않은 먹이를 토함','묽은 변, 냄새가 심한 변'],
+ now:['즉시 다른 개체와 격리하고 도구를 따로 씁니다.','병원에서 PCR 검사로 확진합니다.','사육장은 일반 소독제로 죽지 않으므로 고온 세척 등 수의사가 안내한 방법으로 처리합니다.'],
+ no:['양성 개체는 번식시키지 않습니다.','새 개체는 최소 60~90일 격리 후 합류시킵니다.'],
+ pv:['새 개체 격리 관찰','개체마다 손 씻기·장갑 교체','먹이 그릇·핀셋 공유 금지'],
+ sp:{leopard:['꼬리가 막대처럼 얇아지는 "스틱테일"이 대표 증상입니다. 분양받은 개체에서 가장 많이 문제가 되는 종입니다.'],
+  fattail:['레오파드와 같은 증상입니다. 두 종을 같은 방·도구로 키운다면 한 마리가 양성이면 모두 검사합니다.']}},
+
+{n:'플로피테일 증후군',s:['crested','gargoyle','chahoua'],x:'a',u:0,sum:'유리벽에 머리를 아래로 두고 오래 매달려 꼬리와 골반이 휘는 문제.',
+ sg:['거꾸로 매달릴 때 꼬리가 등 위로 넘어감','골반이 비틀려 보이거나 걸음이 어색함'],
+ now:['칼슘 보충을 점검합니다(MBD와 같이 오는 경우가 많음).','앞 유리를 일부 가리고 나뭇가지·잎을 늘려 쉴 곳을 만듭니다.','진행 중이면 병원에서 골밀도를 확인합니다.'],
+ no:['골반이 휜 암컷은 난정체 위험이 커서 번식을 피합니다.'],
+ pv:['충분한 높이와 은신 공간','칼슘·D3 관리'],
+ sp:{crested:['세 종 중 가장 흔합니다. 유리면이 넓고 가지가 적은 사육장에서 잘 생깁니다.'],
+  gargoyle:['꼬리가 굵고 짧아 크레스티드보다 드뭅니다. 생기면 칼슘 부족을 먼저 의심합니다.'],
+  chahoua:['꼬리로 가지를 감는 종이라 드뭅니다. 유리벽에만 붙어 있는 습관이 보이면 가지를 늘립니다.']}},
+
+{n:'탈피부전',s:'all',x:'a',u:0,sum:'허물이 발가락·꼬리 끝·눈 주위에 남아 혈류를 막는 문제.',
+ sg:['발가락·꼬리 끝에 하얀 허물 고리','발가락이 검게 변하거나 부어 있음','눈을 잘 못 뜸'],
+ now:['미지근한 물에 10~15분 담근 뒤 젖은 면봉으로 살살 밀어냅니다.','습도를 높입니다.','발가락이 검게 변했다면 병원.'],
+ no:['마른 상태에서 허물을 당겨 뜯지 마세요.'],
+ pv:['번식 수컷은 반음경 쪽도 확인'],
+ sp:{leopard:['건조한 사육장에서 발가락 끝에 잘 남습니다. 촉촉한 습식 은신처 하나를 꼭 둡니다.'],
+  fattail:['여섯 종 중 습도에 가장 민감한 지상성 종입니다. 습도 50~70%와 습식 은신처를 유지합니다.'],
+  crested:['발가락 패드와 꼬리 끝에 잘 남습니다. 저녁 분무로 습도를 올렸다가 낮에 마르게 하는 주기를 만듭니다.'],
+  gargoyle:['크레스티드와 같습니다. 분무 주기를 지켜 줍니다.'],
+  leachianus:['몸이 커서 허물 조각도 크게 남습니다. 넓은 물그릇이나 분무를 넉넉히 합니다.'],
+  chahoua:['다른 교목성보다 높은 습도를 좋아합니다. 이끼를 깔아 습도를 유지합니다.']}},
+
+{n:'장폐색 (임팩션)',s:'all',x:'a',u:0,sum:'바닥재나 너무 큰 먹이가 장을 막는 문제.',
+ sg:['며칠째 배변이 없음','배가 부풀고 아랫배 피부 아래로 어두운 덩어리가 보임','식욕 저하, 무기력'],
+ now:['온도가 적정한지 먼저 확인합니다. 추우면 소화가 멈춥니다.','미지근한 물에 15분 목욕시킵니다.','2~3일 진전이 없으면 병원에서 X-ray.'],
+ no:['오일이나 약을 임의로 먹이지 마세요.'],
+ pv:['먹이는 눈 사이 폭보다 작게'],
+ sp:{leopard:['바닥에서 곤충을 사냥하다 바닥재를 함께 삼키기 쉽습니다. 모래·칼슘샌드는 피하고 타일·키친타월·흙 혼합을 씁니다.','저온(핫존 30~33℃ 미만)이면 소화가 멈춰 같은 증상이 납니다.'],
+  fattail:['레오파드와 같습니다. 습한 흙 바닥재는 덩어리째 삼키지 않도록 굵은 입자를 피합니다.'],
+  crested:['곤충을 사육장 바닥에 풀어 주면 바닥재를 함께 삼킬 수 있습니다. 곤충은 그릇이나 핀셋으로 줍니다.'],
+  gargoyle:['곤충을 많이 먹는 종이라 크레스티드보다 위험이 큽니다. 그릇이나 핀셋으로 급여합니다.'],
+  leachianus:['큰 먹이를 통째로 삼키는 경우가 있으니 먹이 크기를 지킵니다.'],
+  chahoua:['곤충을 그릇이나 핀셋으로 줍니다. 이끼를 깐 바닥에서는 이끼를 함께 삼키지 않는지 봅니다.']}},
+
+{n:'알 관리 문제 (함몰·곰팡이)',s:'all',x:'f',u:0,sum:'인큐베이터 안 알이 꺼지거나 곰팡이가 피는 경우.',
+ sg:['알이 쭈글쭈글하게 꺼짐','알이 너무 부풀고 땀이 맺힘','노랗거나 초록 곰팡이, 악취'],
+ now:['꺼짐: 습도가 낮은 것. 배지(버미큘라이트·펄라이트)에 물을 조금 더합니다.','부풂·땀: 습도가 높은 것. 뚜껑을 잠시 열어 환기합니다.','곰팡이 핀 무정란은 바로 빼서 다른 알로 번지지 않게 합니다.','유정란 확인은 낳은 지 1~2주 후 손전등으로 비춰 핏줄을 봅니다.'],
+ no:['알을 위아래로 뒤집지 마세요. 처음 놓인 방향 그대로 둡니다(연필로 윗면 표시).'],
+ pv:['알을 낳자마자 회수','온도계 2개로 교차 확인'],
+ sp:{leopard:['26~32℃. 온도로 성별이 정해지므로 원하는 성비에 맞춰 온도를 고정합니다.','부화까지 약 35~90일, 온도가 높을수록 짧습니다.'],
+  fattail:['27~32℃, 약 45~75일. 온도로 성별이 정해집니다.'],
+  crested:['22~26℃, 약 60~120일. 28℃를 넘으면 배아가 죽기 쉬워 여름 실온을 특히 조심합니다.','실온 부화도 가능하지만 여름엔 에어컨이나 와인 냉장고형 인큐베이터를 씁니다.'],
+  gargoyle:['22~26℃, 약 60~100일. 크레스티드처럼 고온에 약합니다.'],
+  leachianus:['22~27℃, 약 60~120일. 알이 커서 배지 위에 반쯤 묻어 둡니다.'],
+  chahoua:['22~26℃, 약 70~120일로 오래 걸립니다. 중간에 포기하지 말고 곰팡이 여부만 확인합니다.']}}
+];
+
+/* gecko drawing */
+function gecko(s,uid,mini){
+ const c=s.color,id='g'+uid;
+ const tail={fat:'M62 60 C52 42 26 40 14 54 C7 62 4 66 -2 68 C10 74 34 82 62 66Z',
+  thin:'M62 57 C40 52 22 56 10 70 C4 78 10 88 20 84 C12 80 14 72 24 66 C36 60 48 64 62 66Z',
+  stub:'M62 56 C48 50 30 52 20 60 C16 64 18 70 24 70 C34 72 48 70 62 66Z'}[s.tail];
+ const leg=(x,y,dx,dy)=>`<path d="M${x} ${y} q${dx*.5} ${dy*.2} ${dx} ${dy}" stroke="#1c1a14" stroke-opacity=".55" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M${x} ${y} q${dx*.5} ${dy*.2} ${dx} ${dy}" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`+
+  (s.arb?`<circle cx="${x+dx}" cy="${y+dy}" r="5.5" fill="${c}"/>`:`<circle cx="${x+dx}" cy="${y+dy}" r="3" fill="${c}"/>`);
+ let pat='';
+ if(s.pat==='spots')pat=[[80,52],[92,66],[104,54],[116,64],[70,64],[96,48],[110,72],[30,58],[42,64],[22,62],[50,54],[144,52],[150,66]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="#3a2a12" opacity=".75"/>`).join('');
+ if(s.pat==='bands')pat=[74,100,40].map(x=>`<rect x="${x}" y="36" width="14" height="50" rx="7" fill="#6b3f1e" opacity=".8"/>`).join('')+`<rect x="58" y="57" width="90" height="4" rx="2" fill="#fff5e6" opacity=".8"/>`;
+ if(s.pat==='crest')pat=[...Array(9)].map((_,i)=>{const x=70+i*10;return `<path d="M${x} 44 l4 -6 l4 6Z M${x} 76 l4 6 l4 -6Z" fill="#9c4a12"/>`}).join('')+`<path d="M140 46 l3 -7 l3 6 l3 -6 l3 7Z" fill="#9c4a12"/>`;
+ if(s.pat==='stripes')pat=[0,1,2].map(i=>`<path d="M62 ${50+i*10} C80 ${46+i*10} 110 ${54+i*10} 130 ${50+i*10}" stroke="#6e3524" stroke-width="3.5" fill="none" opacity=".85"/>`).join('');
+ if(s.pat==='mottle')pat=[[80,52,8],[102,66,9],[118,54,6],[90,70,5],[140,62,6],[40,60,6]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.7}" fill="#5f5f3f" opacity=".55"/>`).join('');
+ if(s.pat==='moss')pat=[[78,52,7],[98,64,8],[116,52,6],[86,68,5],[142,58,5],[30,66,5],[108,70,4]].map(([x,y,r],i)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="${i%2?'#4c6b45':'#e8e2c8'}" opacity=".75"/>`).join('');
+ return `<svg viewBox="-6 6 190 106" role="img" aria-label="${s.ko} 그림"><defs><clipPath id="${id}"><ellipse cx="96" cy="60" rx="38" ry="19"/><path d="${tail}"/><ellipse cx="145" cy="60" rx="21" ry="15"/></clipPath>
+ <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+ ${mini?'':`<ellipse cx="92" cy="94" rx="80" ry="7" fill="#000" opacity=".14"/>`}
+ ${leg(118,46,10,-20)}${leg(118,74,10,20)}${leg(74,46,-12,-18)}${leg(74,74,-12,18)}
+ <g fill="#1c1a14" opacity=".55"><ellipse cx="96" cy="60" rx="39.5" ry="20.5"/><ellipse cx="145" cy="60" rx="22.5" ry="16.5"/><path d="${tail}" stroke="#1c1a14" stroke-width="3" stroke-linejoin="round"/></g><g clip-path="url(#${id})"><rect x="-10" y="0" width="200" height="120" fill="${c}"/>${pat}<rect x="-10" y="0" width="200" height="120" fill="url(#${id}h)"/></g>
+ <circle cx="152" cy="52" r="4.5" fill="#1c1a14"/><circle cx="152" cy="68" r="4.5" fill="#1c1a14"/><circle cx="153.5" cy="50.5" r="1.3" fill="#fff"/><circle cx="153.5" cy="66.5" r="1.3" fill="#fff"/></svg>`;
+}
+
+/* state */
+let st={sp:'leopard',sex:'f',fsp:true,fx:''};
+try{const v=JSON.parse(localStorage.getItem('geckoGuide')||'{}');Object.assign(st,v)}catch(e){}
+const h0=location.hash.slice(1);if(SP.some(s=>s.id===h0))st.sp=h0;
+const save=()=>{try{localStorage.setItem('geckoGuide',JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const cur=()=>SP.find(s=>s.id===st.sp)||SP[0];
+
+$('tabs').innerHTML=SP.map((s,i)=>`<button role="tab" data-sp="${s.id}" id="t-${s.id}">${gecko(s,'t'+i,1)}${s.ko}</button>`).join('');
+$('cSp').innerHTML=SP.map(s=>`<option value="${s.id}">${s.ko}</option>`).join('');
+$('mon').innerHTML=MO.map(m=>`<span>${m.replace('월','')}</span>`).join('');
+
+function render(){
+ const s=cur();
+ document.documentElement.style.setProperty('--sp',s.color);
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.sp===s.id));
+ $('hName').textContent=s.ko;
+ $('hSci').textContent=s.en+' · '+s.sci;
+ $('hTags').innerHTML=s.tags.map(t=>`<span>${t}</span>`).join('');
+ $('hKf').innerHTML=[[s.fW+'g+','암컷 번식 최소 체중'],[s.mW+'g+','수컷 번식 최소 체중'],[s.clutch+' · '+s.interval,'클러치 크기 · 산란 간격'],[s.inc,'인큐 온도 ('+s.days+')']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+ $('hArt').innerHTML=gecko(s,'hero');
+ $('calT').textContent=s.ko+' 연간 번식 달력';
+ const m=s.months.split('');
+ $('cal').innerHTML=m.map((k,i)=>`<div class="${k}" title="${MO[i]} ${PH[k]}">${i===0||m[i-1]!==k?PH[k]:''}</div>`).join('');
+ $('calnote').innerHTML=[['tc','쿨링',s.cool],['tp','합사',s.pair],['tl','산란',s.lay],['tr','휴식',s.rest]].map(([c,t,d])=>`<div class="${c}"><h3>${t}</h3><p>${d}</p></div>`).join('');
+ renderSex();renderDz();
+ $('cSp').value=s.id;check();
+ if(location.hash.slice(1)!==s.id)history.replaceState(null,'','#'+s.id);
+ save();
+}
+
+function renderSex(){
+ const s=cur(),f=st.sex==='f',d=f?s.f:s.m;
+ $('bF').setAttribute('aria-pressed',f);$('bM').setAttribute('aria-pressed',!f);
+ const base=`<div class="grid">
+  <div class="card"><h3>번식 가능 시기</h3><p><b>나이</b> ${d.age}</p><p><b>체중</b> ${d.wt}</p><p><b>몸 상태</b> ${d.cond}</p></div>
+  <div class="card"><h3>암수 구별법</h3><p>${s.sexing}</p></div>
+  <div class="card"><h3>알과 인큐베이션</h3><p><b>${s.clutch}</b>, ${s.interval} 간격, 한 시즌 약 ${s.season}</p><p>${s.inc}에서 ${s.days}</p><p>${s.tsd}</p></div>
+ </div>`;
+ const flow=f?`<div class="grid" style="margin-top:16px"><div class="card"><h3>배란에서 산란까지</h3><ol class="steps">${d.ov.map(([t,x])=>`<li><b>${t}</b>${x}</li>`).join('')}</ol></div>
+  <div class="card"><h3>암컷 관리 포인트</h3><ul>${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+  <div class="warn"><b>번식을 멈출 신호</b><br>체중이 시즌 시작 대비 10% 이상 감소, ${['leopard','fattail'].includes(s.id)?'꼬리가 몸통보다 얇아짐':'칼슘주머니가 작아지거나 사라짐'}, 알 껍질이 말랑함, 떨림. 하나라도 보이면 수컷을 분리하세요.</div></div></div>`
+ :`<div class="grid" style="margin-top:16px"><div class="card"><h3>수컷 관리 포인트</h3><ul>${d.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+  <div class="card"><h3>합사 전 확인</h3><ul><li>체중이 기준 이상이고 최근 2주 체중이 줄지 않았는지</li><li>반음경 주변에 허물·정액 마개가 없는지</li><li>상대 암컷이 기준 체중과 나이를 넘었는지</li><li>새로 들인 개체라면 격리 기간(60~90일)을 마쳤는지</li></ul>
+  <div class="warn"><b>수컷 쪽 응급</b><br>총배설강 옆으로 붉은 조직이 나와 있으면 반음경 탈출입니다. 아래 질병 항목을 바로 확인하세요.</div></div></div>`;
+ $('sexBody').innerHTML=base+flow;
+}
+
+function check(){
+ const s=SP.find(x=>x.id===$('cSp').value)||cur(),sx=$('cSex').value,w=parseFloat($('cW').value),a=parseFloat($('cA').value);
+ const minW=sx==='f'?s.fW:s.mW,minA=sx==='f'?s.fA:s.mA;
+ if(isNaN(w)&&isNaN(a)){$('cOut').innerHTML=`<p class="muted">체중과 나이를 넣으면 ${esc(s.ko)} ${sx==='f'?'암컷':'수컷'} 기준(${minW}g, ${minA}개월)과 비교합니다.</p>`;return}
+ const maxW=Math.max(s.adult[1],w||0),maxA=Math.max(minA*2,a||0);
+ const row=(lab,v,min,max,u)=>{if(isNaN(v))return '';const ok=v>=min;return `<div class="meter"><div class="top"><span>${lab} <b>${v}${u}</b></span><span>기준 ${min}${u} ${ok?'충족':'· '+(Math.round((min-v)*10)/10)+u+' 부족'}</span></div><div class="bar"><i class="${ok?'':'no'}" style="width:${Math.min(100,v/max*100)}%"></i><em style="left:${min/max*100}%"></em></div></div>`};
+ const okW=isNaN(w)||w>=minW,okA=isNaN(a)||a>=minA,ok=okW&&okA&&!isNaN(w)&&!isNaN(a);
+ const msg=ok?'번식 기준을 넘었습니다':(!okW||!okA)?'아직 이릅니다':'나머지 값도 넣어 주세요';
+ $('cOut').innerHTML=`<div class="verdict ${(!okW||!okA)?'no':''}">${msg}</div>${row('체중',w,minW,maxW,'g')}${row('나이',a,minA,maxA,'개월')}
+ <p class="muted">기준을 넘어도 ${sx==='f'?(['leopard','fattail'].includes(s.id)?'꼬리 두께와 ':'칼슘주머니와 '):''}최근 체중 추이, 식욕, 탈피 상태가 좋아야 합니다. ${s.id==='leachianus'?'리키는 로케일에 따라 기준이 달라집니다(대형 로케일 암컷 250g+).':''}</p>`;
+}
+
+function spNote(d,s){
+ const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ if(st.fsp){const a=d.sp[s.id];return a?`<div class="dsp"><h4>${esc(s.ko)}에서는</h4>${li(a)}</div>`:''}
+ const ids=[s.id,...SP.map(x=>x.id).filter(x=>x!==s.id)].filter(x=>d.sp[x]);
+ return `<div class="dsp"><h4>종별 차이</h4>${ids.map(x=>`<h5>${esc(SP.find(y=>y.id===x).ko)}</h5>${li(d.sp[x])}`).join('')}</div>`;
+}
+function renderDz(){
+ const s=cur();
+ $('fSp').setAttribute('aria-pressed',st.fsp);$('fF').setAttribute('aria-pressed',st.fx==='f');$('fM').setAttribute('aria-pressed',st.fx==='m');
+ $('fSp').textContent=s.ko+' 관련만';
+ const list=DZ.filter(d=>(!st.fsp||d.s==='all'||d.s.includes(s.id))&&(!st.fx||d.x===st.fx));
+ $('dList').innerHTML=list.length?list.map((d,i)=>`<details id="dz-${DZ.indexOf(d)}"><summary><b>${d.n}</b>${d.u?'<span class="urg">응급 가능</span>':''}<small>${d.x==='f'?'암컷':d.x==='m'?'수컷':'암수 공통'} · ${d.sum}</small></summary>
+ <div class="dbody">${spNote(d,s)}<div class="card"><h4>공통 증상</h4><ul>${d.sg.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card cnow"><h4>공통으로 지금 할 일</h4><ol>${d.now.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ <div class="card"><h4>하지 말 것 · 주의</h4><ul>${d.no.map(x=>`<li>${x}</li>`).join('')}</ul><h4 style="margin-top:12px">예방</h4><ul>${d.pv.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></details>`).join(''):'<p class="muted">조건에 맞는 항목이 없습니다.</p>';
+}
+
+/* search index */
+const IDX=[];
+SP.forEach(s=>{
+ const add=(sec,t,x,sex)=>IDX.push({sp:s.id,sec,t,x,sex,sn:s.ko});
+ add('hero','개요 · 핵심 수치',[s.tags.join(' '),s.en,s.sci,'암컷 최소 체중 '+s.fW+'g 수컷 '+s.mW+'g',s.clutch,s.interval,s.season,'인큐 '+s.inc,s.days].join(' '));
+ add('season','번식 달력 · 쿨링',s.cool);add('season','번식 달력 · 합사',s.pair);add('season','번식 달력 · 산란',s.lay);add('season','번식 달력 · 휴식',s.rest);
+ add('sex','암수 구별법',s.sexing);add('sex','인큐 온도와 성 결정',s.tsd);
+ add('sex','암컷 번식 나이·체중',[s.f.age,s.f.wt,s.f.cond].join(' '),'f');
+ s.f.ov.forEach(([t,x])=>add('sex','암컷 배란·산란 · '+t,x,'f'));
+ s.f.tips.forEach(x=>add('sex','암컷 관리',x,'f'));
+ add('sex','수컷 번식 나이·체중',[s.m.age,s.m.wt,s.m.cond].join(' '),'m');
+ s.m.tips.forEach(x=>add('sex','수컷 관리',x,'m'));
+});
+DZ.forEach((d,i)=>{
+ IDX.push({dz:i,sec:'health',t:'질병 · '+d.n,x:[d.sum,...d.sg,...d.now,...d.no,...d.pv].join(' '),sn:'공통'});
+ Object.entries(d.sp).forEach(([id,a])=>IDX.push({dz:i,sp:id,sec:'health',t:'질병 · '+d.n,x:a.join(' '),sn:SP.find(y=>y.id===id).ko}));
+});
+
+function search(){
+ const q=$('q').value.trim(),r=$('res');
+ if(!q){r.classList.remove('on');return}
+ const terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+ const spHit=SP.filter(s=>terms.some(t=>s.ko.includes(t)||s.en.toLowerCase().includes(t)));
+ const hits=IDX.filter(e=>{const hay=(e.sn+' '+e.t+' '+e.x).toLowerCase(),hz=hay.replace(/\s/g,'');return terms.every(t=>hay.includes(t)||hz.includes(t)||spHit.some(s=>s.id===e.sp&&s.ko.includes(t)))}).sort((x,y)=>((y.sp===st.sp)-(x.sp===st.sp))).slice(0,40);
+ const hl=t=>{let o=esc(t);terms.forEach(w=>{const e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');o=o.replace(new RegExp(e,'gi'),m=>`<mark>${m}</mark>`)});return o};
+ const snip=x=>{const lx=x.toLowerCase();let p=Math.max(0,...terms.map(t=>lx.indexOf(t)));p=Math.max(0,p-30);return (p?'…':'')+x.slice(p,p+90)+(x.length>p+90?'…':'')};
+ r.innerHTML=hits.length?hits.map((e,i)=>`<button data-i="${IDX.indexOf(e)}">${hl(e.sn+' · '+e.t)}<small>${hl(snip(e.x))}</small></button>`).join(''):'<div class="none">찾는 내용이 없습니다. 다른 단어로 검색해 보세요.</div>';
+ r.classList.add('on');
+}
+function go(e){
+ $('res').classList.remove('on');
+ if(e.dz!==undefined){const d0=DZ[e.dz];if(e.sp)st.sp=e.sp;st.fsp=d0.s==='all'||d0.s.includes(st.sp);st.fx='';render();const d=$('dz-'+e.dz);if(d){d.open=true;d.scrollIntoView({block:'start'})}save();return}
+ st.sp=e.sp;if(e.sex)st.sex=e.sex;render();$(e.sec).scrollIntoView({block:'start'});
+}
+
+/* events */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.sp=b.dataset.sp;render()}});
+$('bF').onclick=()=>{st.sex='f';renderSex();save()};
+$('bM').onclick=()=>{st.sex='m';renderSex();save()};
+$('fSp').onclick=()=>{st.fsp=!st.fsp;renderDz();save()};
+$('fF').onclick=()=>{st.fx=st.fx==='f'?'':'f';renderDz();save()};
+$('fM').onclick=()=>{st.fx=st.fx==='m'?'':'m';renderDz();save()};
+['cSp','cSex','cW','cA'].forEach(id=>$(id).addEventListener('input',check));
+$('q').addEventListener('input',search);
+$('q').addEventListener('focus',search);
+$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('res').classList.remove('on');$('q').blur()}if(e.key==='Enter'){const b=$('res').querySelector('button');if(b)b.click()}});
+$('res').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(IDX[+b.dataset.i])});
+document.addEventListener('click',e=>{if(!e.target.closest('.sbox'))$('res').classList.remove('on')});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(SP.some(s=>s.id===h)&&h!==st.sp){st.sp=h;render()}});
+
+$('cSex').value=st.sex;
+render();
+}
+</script>
+</body>
+</html>
